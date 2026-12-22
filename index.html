@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BunkSafe — Attendance & Marks Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>BunkSafe</h1>
+        <p class="tagline">Know exactly how many classes you can still bunk.</p>
+    </header>
+
+    <main>
+
+        <!-- ========== STUDENT NAME ========== -->
+        <section class="card">
+            <h2>Student</h2>
+            <div class="name-row">
+                <input type="text" id="studentName" placeholder="Enter your name (e.g. Riya)" maxlength="40">
+                <button id="saveNameBtn" type="button">Save Name</button>
+            </div>
+            <p id="nameStatus" class="hint"></p>
+        </section>
+
+        <!-- ========== ADD SUBJECT FORM ========== -->
+        <section class="card">
+            <h2>Add a subject</h2>
+            <form id="subjectForm">
+                <div class="field">
+                    <label for="subjectName">Subject name</label>
+                    <input type="text" id="subjectName" placeholder="e.g. DSA" required>
+                </div>
+                <div class="field">
+                    <label for="attended">Classes attended</label>
+                    <input type="number" id="attended" min="0" placeholder="20" required>
+                </div>
+                <div class="field">
+                    <label for="totalClasses">Total classes</label>
+                    <input type="number" id="totalClasses" min="1" placeholder="24" required>
+                </div>
+                <div class="field">
+                    <label for="marks">Marks obtained</label>
+                    <input type="number" id="marks" min="0" placeholder="72" required>
+                </div>
+                <div class="field">
+                    <label for="totalMarks">Total marks</label>
+                    <input type="number" id="totalMarks" min="1" placeholder="100" required>
+                </div>
+                <button type="submit">Add Subject</button>
+            </form>
+            <p id="errorMsg" class="error"></p>
+        </section>
+
+        <!-- ========== SUBJECTS TABLE ========== -->
+        <section class="card">
+            <h2>Your subjects</h2>
+
+            <div class="table-wrap">
+                <table id="subjectTable">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Attendance</th>
+                            <th>Marks</th>
+                            <th>Can bunk</th>
+                            <th>Mark today</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMsg" class="hint">No subjects yet. Add one above.</p>
+        </section>
+
+        <!-- ========== SUMMARY ========== -->
+        <section class="card">
+            <h2>Summary</h2>
+            <div id="summary" class="summary-grid"></div>
+        </section>
+
+        <!-- ========== DOWNLOAD REPORT ========== -->
+        <section class="card">
+            <h2>Download report</h2>
+            <p class="hint">
+                Generates a report with your name and all subjects as a PDF.
+            </p>
+            <button id="downloadPdfBtn" type="button" class="primary-btn">
+                Download PDF Report
+            </button>
+            <p id="downloadStatus" class="hint"></p>
+        </section>
+
+    </main>
+
+    <!-- pdf library (client-side, no server) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

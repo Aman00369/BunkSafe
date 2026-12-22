@@ -1,0 +1,307 @@
+/* =====================================================
+   BunkSafe — Stylesheet
+   Sections:
+   1. Reset & base
+   2. Header
+   3. Layout
+   4. Card (Box Model demo)
+   5. Name row
+   6. Form
+   7. Messages
+   8. Table
+   9. Present/Absent buttons
+   10. Summary
+   11. Primary button
+   12. Responsive (mobile)
+   ===================================================== */
+
+/* ---------- 1. Reset & base ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1a1a2e;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+/* ---------- 2. Header ---------- */
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #2d3a8c;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    color: #666;
+    margin-top: 4px;
+    font-size: 0.95rem;
+}
+
+/* ---------- 3. Layout ---------- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ---------- 4. Card (Box Model demo) ---------- */
+.card {
+    background: #fff;
+    border: 1px solid #dfe3ee;
+    /* border */
+    border-radius: 12px;
+    padding: 20px;
+    /* padding */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    color: #2d3a8c;
+}
+
+/* ---------- 5. Name row ---------- */
+.name-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.name-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 9px 12px;
+    border: 1px solid #c8cfe0;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.name-row input:focus {
+    outline: 2px solid #2d3a8c;
+    border-color: #2d3a8c;
+}
+
+.name-row button {
+    padding: 9px 18px;
+    background: #2d3a8c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.name-row button:hover {
+    background: #1f2a66;
+}
+
+/* ---------- 6. Form ---------- */
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-size: 0.82rem;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.field input {
+    padding: 8px 10px;
+    border: 1px solid #c8cfe0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.field input:focus {
+    outline: 2px solid #2d3a8c;
+    border-color: #2d3a8c;
+}
+
+form button {
+    grid-column: 1 / -1;
+    padding: 10px 16px;
+    background: #2d3a8c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1f2a66;
+}
+
+/* ---------- 7. Messages ---------- */
+.error {
+    color: #c0392b;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+.hint {
+    color: #666;
+    font-size: 0.88rem;
+    margin-top: 8px;
+}
+
+/* ---------- 8. Table ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+th,
+td {
+    padding: 10px 10px;
+    text-align: center;
+    border-bottom: 1px solid #e6e9f2;
+}
+
+th {
+    background: #eef1f9;
+    font-size: 0.85rem;
+    color: #2d3a8c;
+}
+
+tbody tr:hover {
+    background: #f7f9ff;
+}
+
+/* low attendance row */
+tr.low-attendance {
+    background: #ffecec;
+}
+
+tr.low-attendance td:nth-child(2) {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+/* ---------- 9. Present/Absent buttons ---------- */
+.att-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #c8cfe0;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin: 0 2px;
+}
+
+.att-btn.present:hover {
+    background: #d4f5dd;
+    border-color: #2e9e5b;
+}
+
+.att-btn.absent:hover {
+    background: #ffe0e0;
+    border-color: #c0392b;
+}
+
+/* Delete button */
+.delete-btn {
+    background: transparent;
+    border: 1px solid #c0392b;
+    color: #c0392b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    color: #fff;
+}
+
+/* ---------- 10. Summary ---------- */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.summary-item {
+    background: #f7f9ff;
+    border: 1px solid #e0e5f2;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+}
+
+.summary-item .label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.summary-item .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3a8c;
+    margin-top: 4px;
+}
+
+.summary-item.danger .value {
+    color: #c0392b;
+}
+
+/* ---------- 11. Primary button ---------- */
+.primary-btn {
+    padding: 10px 20px;
+    background: #2e9e5b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #257a47;
+}
+
+/* ---------- 12. Responsive (mobile) ---------- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    th,
+    td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
