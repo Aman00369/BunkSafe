@@ -29,6 +29,6 @@ they can bunk without falling below 75% attendance.
 
 ## Live demo
 
-[your GitHub Pages link here]
+https://aman00369.github.io/BunkSafe/
 
 ## Built as part of BCS-053 (Web Programming) Block 1
